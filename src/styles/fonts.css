@@ -1,0 +1,12 @@
+/* Base font setup for the web app.
+ * This file exists because `src/styles/index.css` imports `./fonts.css`.
+ * You can customize or replace these fonts as you like.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+}
+
+
