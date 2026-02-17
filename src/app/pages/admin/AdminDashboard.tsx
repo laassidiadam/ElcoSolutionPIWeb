@@ -10,8 +10,8 @@ export function AdminDashboard() {
       change: '+2 this month',
       icon: Users,
       color: 'cyan',
-      bgColor: 'bg-cyan-500/10',
-      textColor: 'text-cyan-500',
+      bgColor: 'bg-[rgba(0,169,157,0.10)]',
+      textColor: 'text-[var(--brand-teal)]',
     },
     {
       title: 'Active Production Lines',
@@ -123,7 +123,7 @@ export function AdminDashboard() {
           <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
             Responsables Overview
           </h2>
-          <button className="text-sm text-cyan-500 hover:text-cyan-600 font-medium">
+          <button className="text-sm text-[var(--brand-teal)] hover:text-[var(--brand-teal-hover)] font-medium">
             View All →
           </button>
         </div>

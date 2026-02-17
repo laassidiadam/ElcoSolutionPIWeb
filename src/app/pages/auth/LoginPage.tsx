@@ -3,7 +3,8 @@ import { useAuth } from '../../contexts/AuthContext';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
-import { Factory, Cpu, Lock, Mail, AlertCircle } from 'lucide-react';
+import { Cpu, Lock, Mail, AlertCircle } from 'lucide-react';
+import { BrandLogo } from '../../components/shared/BrandLogo';
 
 export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }) {
   const [email, setEmail] = useState('');
@@ -27,27 +28,19 @@ export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 flex items-center justify-center p-4">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgwLDAsMCwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-40 dark:bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] dark:opacity-40"></div>
-
+    <div className="min-h-screen bg-[var(--brand-page-bg)] dark:bg-slate-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md relative z-10">
         {/* Logo and Header */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 elc-fade-up">
           <div className="flex justify-center mb-4">
-            <div className="relative">
-              <div className="absolute inset-0 bg-cyan-500 blur-2xl opacity-20"></div>
-              <div className="relative bg-gradient-to-br from-cyan-500 to-blue-600 p-4 rounded-2xl">
-                <Factory className="w-12 h-12 text-white" />
-              </div>
-            </div>
+            <BrandLogo className="h-12 w-auto elc-float" />
           </div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Smart Factory Platform</h1>
           <p className="text-slate-600 dark:text-slate-400">PCB Inspection & Production Management</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-slate-700 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-lg elc-hover-lift elc-fade-up">
           <div className="mb-6">
             <h2 className="text-2xl font-semibold text-slate-900 dark:text-white mb-1">Welcome Back</h2>
             <p className="text-slate-600 dark:text-slate-400 text-sm">Sign in to access your dashboard</p>
@@ -71,7 +64,7 @@ export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }
                   placeholder="admin@factory.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="pl-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500"
+                  className="pl-11 bg-white dark:bg-slate-950/30 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   required
                 />
               </div>
@@ -87,7 +80,7 @@ export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="pl-11 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-cyan-500"
+                  className="pl-11 bg-white dark:bg-slate-950/30 border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   required
                 />
               </div>
@@ -101,7 +94,7 @@ export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }
               <button
                 type="button"
                 onClick={onForgotPassword}
-                className="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors"
+                className="text-[var(--brand-teal)] hover:text-[var(--brand-teal-hover)] transition-colors"
               >
                 Forgot password?
               </button>
@@ -110,18 +103,18 @@ export function LoginPage({ onForgotPassword }: { onForgotPassword: () => void }
             <Button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white h-11"
+              className="w-full h-11 rounded-full bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)] text-white shadow-sm transition-transform active:scale-[0.99]"
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </Button>
           </form>
 
           {/* Demo Credentials */}
-          <div className="mt-6 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div className="mt-6 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-[rgba(0,169,157,0.06)] dark:bg-[rgba(0,169,157,0.12)]">
             <p className="text-xs text-slate-600 dark:text-slate-400 mb-2 font-medium">Demo Credentials:</p>
             <div className="space-y-1 text-xs text-slate-500 dark:text-slate-500">
-              <p><span className="text-cyan-600 dark:text-cyan-400">Super Admin:</span> admin@factory.com</p>
-              <p><span className="text-cyan-600 dark:text-cyan-400">Responsable:</span> manager@factory.com</p>
+              <p><span className="text-[var(--brand-teal)]">Super Admin:</span> admin@factory.com</p>
+              <p><span className="text-[var(--brand-teal)]">Responsable:</span> manager@factory.com</p>
               <p className="text-slate-600 dark:text-slate-600">Password: any</p>
             </div>
           </div>

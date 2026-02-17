@@ -123,7 +123,7 @@ export function ReclamationsPage() {
         {!isManager && (
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-cyan-500 hover:bg-cyan-600">
+              <Button className="bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
                 <Plus className="w-4 h-4 mr-2" />
                 New Reclamation
               </Button>
@@ -186,7 +186,7 @@ export function ReclamationsPage() {
               <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="flex-1">
                 Cancel
               </Button>
-              <Button onClick={() => setIsDialogOpen(false)} className="flex-1 bg-cyan-500 hover:bg-cyan-600">
+              <Button onClick={() => setIsDialogOpen(false)} className="flex-1 bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
                 Submit Reclamation
               </Button>
             </div>
@@ -261,7 +261,7 @@ export function ReclamationsPage() {
                       </div>
                       <p className="text-sm text-slate-600 dark:text-slate-400">{rec.description}</p>
                     </div>
-                    <span className="font-mono text-sm font-medium text-cyan-500">{rec.id}</span>
+                    <span className="font-mono text-sm font-medium text-[var(--brand-teal)]">{rec.id}</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-4 mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
                     <div className="flex items-center gap-2">

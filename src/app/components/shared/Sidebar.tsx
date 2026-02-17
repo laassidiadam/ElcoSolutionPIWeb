@@ -1,5 +1,4 @@
 import { 
-  Factory, 
   LayoutDashboard, 
   Users, 
   Activity, 
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { cn } from '../ui/utils';
+import { BrandLogo } from './BrandLogo';
 
 interface SidebarProps {
   currentPage: string;
@@ -44,9 +44,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
       {/* Logo */}
       <div className="p-6 border-b border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-3">
-          <div className="bg-gradient-to-br from-cyan-500 to-blue-600 p-2 rounded-lg">
-            <Factory className="w-6 h-6 text-white" />
-          </div>
+          <BrandLogo className="h-8 w-auto" />
           <div>
             <h1 className="font-bold text-slate-900 dark:text-white">Smart Factory</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -67,9 +65,9 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
               key={link.id}
               onClick={() => onNavigate(link.id)}
               className={cn(
-                "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all",
+                "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all elc-hover-lift",
                 isActive
-                  ? "bg-cyan-500 text-white shadow-lg shadow-cyan-500/30"
+                  ? "bg-[var(--brand-teal)] text-white shadow-md shadow-[rgba(0,169,157,0.25)]"
                   : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
               )}
             >
@@ -83,7 +81,7 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
       {/* User Role Badge */}
       <div className="p-4 border-t border-slate-200 dark:border-slate-700">
         <div className="flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 rounded-lg">
-          <Shield className="w-4 h-4 text-cyan-500" />
+          <Shield className="w-4 h-4 text-[var(--brand-teal)]" />
           <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
             {user?.role === 'super_admin' ? 'Super Admin' : 'Responsable'}
           </span>

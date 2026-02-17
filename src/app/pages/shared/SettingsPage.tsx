@@ -26,7 +26,7 @@ export function SettingsPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-          <Settings className="w-8 h-8 text-cyan-500" />
+          <Settings className="w-8 h-8 text-[var(--brand-teal)]" />
           Settings
         </h1>
         <p className="text-slate-600 dark:text-slate-400">
@@ -38,7 +38,7 @@ export function SettingsPage() {
         {/* Account */}
         <Card className="p-6 dark:bg-slate-800 dark:border-slate-700">
           <div className="flex items-center gap-2 mb-6">
-            <User className="w-5 h-5 text-cyan-500" />
+            <User className="w-5 h-5 text-[var(--brand-teal)]" />
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Account
             </h2>
@@ -76,7 +76,7 @@ export function SettingsPage() {
             <div className="pt-2">
               <Button
                 type="submit"
-                className="bg-cyan-500 hover:bg-cyan-600"
+                className="bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]"
               >
                 Save changes
               </Button>
@@ -92,7 +92,7 @@ export function SettingsPage() {
         {/* Appearance - Light/Dark mode */}
         <Card className="p-6 dark:bg-slate-800 dark:border-slate-700">
           <div className="flex items-center gap-2 mb-6">
-            <Palette className="w-5 h-5 text-cyan-500" />
+            <Palette className="w-5 h-5 text-[var(--brand-teal)]" />
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Appearance
             </h2>
@@ -131,7 +131,7 @@ export function SettingsPage() {
         {/* Security - Change password link */}
         <Card className="p-6 dark:bg-slate-800 dark:border-slate-700 lg:col-span-2">
           <div className="flex items-center gap-2 mb-4">
-            <Lock className="w-5 h-5 text-cyan-500" />
+            <Lock className="w-5 h-5 text-[var(--brand-teal)]" />
             <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
               Security
             </h2>

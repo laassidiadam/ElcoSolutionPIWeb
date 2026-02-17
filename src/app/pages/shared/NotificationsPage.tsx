@@ -79,7 +79,7 @@ export function NotificationsPage() {
       case 'success': return { icon: 'text-green-500', bg: 'bg-green-500/10', border: 'border-green-500/20' };
       case 'warning': return { icon: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20' };
       case 'error': return { icon: 'text-red-500', bg: 'bg-red-500/10', border: 'border-red-500/20' };
-      case 'info': return { icon: 'text-cyan-500', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20' };
+      case 'info': return { icon: 'text-[var(--brand-teal)]', bg: 'bg-[rgba(0,169,157,0.10)]', border: 'border-[rgba(0,169,157,0.25)]' };
       default: return { icon: 'text-slate-500', bg: 'bg-slate-500/10', border: 'border-slate-500/20' };
     }
   };
@@ -117,7 +117,7 @@ export function NotificationsPage() {
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Unread</p>
-          <p className="text-2xl font-bold text-cyan-500">{unreadCount}</p>
+          <p className="text-2xl font-bold text-[var(--brand-teal)]">{unreadCount}</p>
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Alerts</p>
@@ -158,7 +158,7 @@ export function NotificationsPage() {
                           {notification.title}
                         </h3>
                         {!notification.read && (
-                          <span className="inline-block w-2 h-2 bg-cyan-500 rounded-full"></span>
+                          <span className="inline-block w-2 h-2 bg-[var(--brand-teal)] rounded-full"></span>
                         )}
                       </div>
                       <span className="text-sm text-slate-500 dark:text-slate-500 whitespace-nowrap">
@@ -170,7 +170,7 @@ export function NotificationsPage() {
                     </p>
                     <div className="flex items-center gap-2">
                       {!notification.read && (
-                        <Button variant="ghost" size="sm" className="h-8 text-cyan-500 hover:text-cyan-600">
+                        <Button variant="ghost" size="sm" className="h-8 text-[var(--brand-teal)] hover:text-[var(--brand-teal-hover)]">
                           Mark as read
                         </Button>
                       )}

@@ -11,8 +11,8 @@ export function ResponsableDashboard() {
       change: '+8.2%',
       trend: 'up',
       icon: Activity,
-      bgColor: 'bg-cyan-500/10',
-      textColor: 'text-cyan-500',
+      bgColor: 'bg-[rgba(0,169,157,0.10)]',
+      textColor: 'text-[var(--brand-teal)]',
     },
     {
       title: 'OK Pieces',
@@ -125,9 +125,9 @@ export function ResponsableDashboard() {
                 <Line 
                   type="monotone" 
                   dataKey="production" 
-                  stroke="#06B6D4" 
+                  stroke="var(--brand-teal)"
                   strokeWidth={2}
-                  dot={{ fill: '#06B6D4', r: 4 }}
+                  dot={{ fill: 'var(--brand-teal)', r: 4 }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -146,7 +146,7 @@ export function ResponsableDashboard() {
             {teamMembers.map((member, index) => (
               <div key={index} className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gradient-to-br from-[var(--brand-teal)] to-[var(--brand-blue)] rounded-full flex items-center justify-center shadow-sm">
                     <span className="text-white font-semibold text-sm">
                       {member.name.split(' ').map(n => n[0]).join('')}
                     </span>

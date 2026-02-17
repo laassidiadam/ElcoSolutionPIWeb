@@ -146,7 +146,7 @@ export function ProductionLinesPage() {
             Real-time monitoring of all production lines
           </p>
         </div>
-        <Button className="bg-cyan-500 hover:bg-cyan-600">
+        <Button className="bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
           <Settings className="w-4 h-4 mr-2" />
           Configure Lines
         </Button>
@@ -160,7 +160,7 @@ export function ProductionLinesPage() {
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Average Efficiency</p>
-          <p className="text-2xl font-bold text-cyan-500">92.5%</p>
+          <p className="text-2xl font-bold text-[var(--brand-teal)]">92.5%</p>
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Total Uptime</p>
@@ -184,7 +184,7 @@ export function ProductionLinesPage() {
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="text-2xl font-mono font-bold text-cyan-500">{line.id}</div>
+                  <div className="text-2xl font-mono font-bold text-[var(--brand-teal)]">{line.id}</div>
                   <div>
                     <h3 className="font-semibold text-slate-900 dark:text-white">{line.name}</h3>
                     <div className="flex items-center gap-2 mt-1">

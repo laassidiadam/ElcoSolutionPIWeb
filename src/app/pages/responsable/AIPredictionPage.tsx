@@ -67,9 +67,9 @@ export function AIPredictionPage() {
             Machine learning insights for production optimization
           </p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
-          <Brain className="w-5 h-5 text-cyan-500" />
-          <span className="text-sm font-medium text-cyan-500">AI Models Active</span>
+        <div className="flex items-center gap-2 px-4 py-2 bg-[rgba(0,169,157,0.10)] rounded-lg border border-[rgba(0,169,157,0.25)]">
+          <Brain className="w-5 h-5 text-[var(--brand-teal)]" />
+          <span className="text-sm font-medium text-[var(--brand-teal)]">AI Models Active</span>
         </div>
       </div>
 
@@ -79,11 +79,11 @@ export function AIPredictionPage() {
           const Icon = insight.icon;
           const severityColors = {
             warning: 'border-amber-500/30 bg-amber-500/5',
-            info: 'border-cyan-500/30 bg-cyan-500/5',
+            info: 'border-[rgba(0,169,157,0.25)] bg-[rgba(0,169,157,0.05)]',
           };
           const iconColors = {
             warning: 'text-amber-500 bg-amber-500/10',
-            info: 'text-cyan-500 bg-cyan-500/10',
+            info: 'text-[var(--brand-teal)] bg-[rgba(0,169,157,0.10)]',
           };
 
           return (
@@ -147,11 +147,11 @@ export function AIPredictionPage() {
                 <Line 
                   type="monotone" 
                   dataKey="predicted" 
-                  stroke="#06B6D4" 
+                  stroke="var(--brand-teal)"
                   strokeWidth={2}
                   strokeDasharray="5 5"
                   name="AI Predicted"
-                  dot={{ fill: '#06B6D4', r: 4 }}
+                  dot={{ fill: 'var(--brand-teal)', r: 4 }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -180,8 +180,8 @@ export function AIPredictionPage() {
                 <Area 
                   type="monotone" 
                   dataKey="forecast" 
-                  stroke="#06B6D4" 
-                  fill="#06B6D4"
+                  stroke="var(--brand-teal)" 
+                  fill="var(--brand-teal)"
                   fillOpacity={0.2}
                   strokeWidth={2}
                   name="AI Forecast"
@@ -245,7 +245,7 @@ export function AIPredictionPage() {
                   <td className="py-4 px-4">
                     <div className="flex items-center gap-2">
                       <div className="flex-1 bg-slate-200 dark:bg-slate-700 rounded-full h-2 max-w-[100px]">
-                        <div className="bg-cyan-500 h-2 rounded-full" style={{ width: `${model.precision}%` }}></div>
+                        <div className="bg-[var(--brand-teal)] h-2 rounded-full" style={{ width: `${model.precision}%` }}></div>
                       </div>
                       <span className="text-sm font-medium text-slate-900 dark:text-white">{model.precision}%</span>
                     </div>

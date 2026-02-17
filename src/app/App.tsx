@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 
 // Auth Pages
+import { WelcomePage } from './pages/auth/WelcomePage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
@@ -25,10 +26,14 @@ import { NotificationsPage } from './pages/shared/NotificationsPage';
 import { ReclamationsPage } from './pages/shared/ReclamationsPage';
 import { SettingsPage } from './pages/shared/SettingsPage';
 
-type AuthView = 'login' | 'forgot-password' | 'reset-password';
+type AuthView = 'welcome' | 'login' | 'forgot-password' | 'reset-password';
 
 function AuthFlow() {
-  const [authView, setAuthView] = useState<AuthView>('login');
+  const [authView, setAuthView] = useState<AuthView>('welcome');
+
+  if (authView === 'welcome') {
+    return <WelcomePage onContinue={() => setAuthView('login')} />;
+  }
 
   if (authView === 'forgot-password') {
     return <ForgotPasswordPage onBackToLogin={() => setAuthView('login')} />;

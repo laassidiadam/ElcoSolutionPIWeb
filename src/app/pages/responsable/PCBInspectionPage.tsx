@@ -61,7 +61,7 @@ export function PCBInspectionPage() {
             <Filter className="w-4 h-4 mr-2" />
             Filter
           </Button>
-          <Button className="bg-cyan-500 hover:bg-cyan-600">
+          <Button className="bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
             <Download className="w-4 h-4 mr-2" />
             Export Report
           </Button>
@@ -73,7 +73,7 @@ export function PCBInspectionPage() {
         {inspectionStats.map((stat) => {
           const Icon = stat.icon;
           const colors = {
-            cyan: 'bg-cyan-500/10 text-cyan-500',
+            cyan: 'bg-[rgba(0,169,157,0.10)] text-[var(--brand-teal)]',
             green: 'bg-green-500/10 text-green-500',
             red: 'bg-red-500/10 text-red-500',
             emerald: 'bg-emerald-500/10 text-emerald-500',

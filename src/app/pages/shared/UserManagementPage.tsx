@@ -66,7 +66,7 @@ export function UserManagementPage() {
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="bg-cyan-500 hover:bg-cyan-600">
+            <Button className="bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
               <Plus className="w-4 h-4 mr-2" />
               Add {userType}
             </Button>
@@ -117,7 +117,7 @@ export function UserManagementPage() {
               <Button variant="outline" onClick={() => setIsDialogOpen(false)} className="flex-1">
                 Cancel
               </Button>
-              <Button onClick={() => setIsDialogOpen(false)} className="flex-1 bg-cyan-500 hover:bg-cyan-600">
+              <Button onClick={() => setIsDialogOpen(false)} className="flex-1 bg-[var(--brand-teal)] hover:bg-[var(--brand-teal-hover)]">
                 Create Account
               </Button>
             </div>
@@ -147,7 +147,7 @@ export function UserManagementPage() {
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">
             {isSuperAdmin ? 'Total Lines' : 'Active Tasks'}
           </p>
-          <p className="text-2xl font-bold text-cyan-500">
+          <p className="text-2xl font-bold text-[var(--brand-teal)]">
             {isSuperAdmin 
               ? responsables.reduce((sum, r) => sum + r.lines, 0)
               : teamMembers.filter(m => m.status === 'active').reduce((sum, m) => sum + m.tasks, 0)
@@ -219,7 +219,7 @@ export function UserManagementPage() {
                   <tr key={resp.id} className="border-b border-slate-200 dark:border-slate-700">
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
+                        <div className="w-10 h-10 bg-gradient-to-br from-[var(--brand-teal)] to-[var(--brand-blue)] rounded-full flex items-center justify-center shadow-sm">
                           <span className="text-white font-semibold text-sm">
                             {resp.name.split(' ').map(n => n[0]).join('')}
                           </span>
@@ -255,7 +255,7 @@ export function UserManagementPage() {
                   <tr key={member.id} className="border-b border-slate-200 dark:border-slate-700">
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
+                        <div className="w-10 h-10 bg-gradient-to-br from-[var(--brand-teal)] to-[var(--brand-blue)] rounded-full flex items-center justify-center shadow-sm">
                           <span className="text-white font-semibold text-sm">
                             {member.name.split(' ').map(n => n[0]).join('')}
                           </span>

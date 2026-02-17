@@ -145,8 +145,8 @@ export function MachinePerformancePage() {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card className="p-6 dark:bg-slate-800 dark:border-slate-700">
           <div className="flex items-center gap-3 mb-3">
-            <div className="p-2 bg-cyan-500/10 rounded-lg">
-              <Gauge className="w-5 h-5 text-cyan-500" />
+            <div className="p-2 bg-[rgba(0,169,157,0.10)] rounded-lg">
+              <Gauge className="w-5 h-5 text-[var(--brand-teal)]" />
             </div>
             <p className="text-sm text-slate-600 dark:text-slate-400">Avg Efficiency</p>
           </div>
@@ -207,9 +207,9 @@ export function MachinePerformancePage() {
               <Line
                 type="monotone"
                 dataKey="efficiency"
-                stroke="#06B6D4"
+                stroke="var(--brand-teal)"
                 strokeWidth={3}
-                dot={{ fill: '#06B6D4', r: 5 }}
+                dot={{ fill: 'var(--brand-teal)', r: 5 }}
               />
             </LineChart>
           </ResponsiveContainer>
