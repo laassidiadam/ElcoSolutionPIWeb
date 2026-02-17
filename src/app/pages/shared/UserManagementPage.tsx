@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Users, Plus, Search, Edit, Trash2, Mail } from 'lucide-react';
+import { Users, Plus, Search, Edit, Trash2, Mail, CheckCircle, XCircle } from 'lucide-react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -19,6 +19,7 @@ export function UserManagementPage() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState('');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
 
   // Super Admin manages Responsables
   // Responsable manages Engineers and Technicians
@@ -51,6 +52,31 @@ export function UserManagementPage() {
 
   const users = isSuperAdmin ? responsables : teamMembers;
   const userType = isSuperAdmin ? 'Responsable' : 'Team Member';
+
+  const searchLower = searchTerm.toLowerCase();
+
+  const filteredResponsables = responsables.filter((r) => {
+    const matchesSearch =
+      r.name.toLowerCase().includes(searchLower) ||
+      r.email.toLowerCase().includes(searchLower);
+    const matchesStatus =
+      statusFilter === 'all' ? true : r.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
+
+  const filteredTeamMembers = teamMembers.filter((m) => {
+    const matchesSearch =
+      m.name.toLowerCase().includes(searchLower) ||
+      m.email.toLowerCase().includes(searchLower) ||
+      (m.role?.toLowerCase().includes(searchLower) ?? false);
+    const matchesStatus =
+      statusFilter === 'all'
+        ? true
+        : statusFilter === 'active'
+          ? m.status === 'active'
+          : m.status === 'inactive';
+    return matchesSearch && matchesStatus;
+  });
 
   return (
     <div className="p-6 space-y-6">
@@ -104,6 +130,23 @@ export function UserManagementPage() {
                       <option>Night (00:00 - 08:00)</option>
                     </select>
                   </div>
+                  <div>
+                    <Label htmlFor="productLine">Product Line</Label>
+                    <select
+                      id="productLine"
+                      className="w-full mt-2 px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg"
+                      defaultValue=""
+                    >
+                      <option value="" disabled>
+                        Select a production line
+                      </option>
+                      {productLines.map((line) => (
+                        <option key={line.id} value={line.id}>
+                          {line.id} - {line.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </>
               )}
               {isSuperAdmin && (
@@ -128,17 +171,70 @@ export function UserManagementPage() {
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Total {userType}s</p>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <span className="p-2 rounded-lg bg-[rgba(15,23,42,0.04)] dark:bg-slate-900">
+                <Users className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                Total {userType}s
+              </p>
+            </div>
+          </div>
           <p className="text-2xl font-bold text-slate-900 dark:text-white">{users.length}</p>
         </Card>
-        <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Active</p>
-          <p className="text-2xl font-bold text-green-500">
+        <Card
+          role="button"
+          tabIndex={0}
+          onClick={() => setStatusFilter(statusFilter === 'active' ? 'all' : 'active')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter(statusFilter === 'active' ? 'all' : 'active');
+            }
+          }}
+          className={`p-4 cursor-pointer transition-colors dark:bg-slate-800 dark:border-slate-700 ${
+            statusFilter === 'active'
+              ? 'border-[var(--brand-teal)] bg-[rgba(0,169,157,0.06)]'
+              : ''
+          }`}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <span className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                <CheckCircle className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Active</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-emerald-500">
             {users.filter(u => u.status === 'active').length}
           </p>
         </Card>
-        <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Inactive</p>
+        <Card
+          role="button"
+          tabIndex={0}
+          onClick={() => setStatusFilter(statusFilter === 'inactive' ? 'all' : 'inactive')}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setStatusFilter(statusFilter === 'inactive' ? 'all' : 'inactive');
+            }
+          }}
+          className={`p-4 cursor-pointer transition-colors dark:bg-slate-800 dark:border-slate-700 ${
+            statusFilter === 'inactive'
+              ? 'border-slate-500 bg-slate-500/10'
+              : ''
+          }`}
+        >
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2">
+              <span className="p-2 rounded-lg bg-slate-500/10 text-slate-500">
+                <XCircle className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Inactive</p>
+            </div>
+          </div>
           <p className="text-2xl font-bold text-slate-500">
             {users.filter(u => u.status === 'inactive').length}
           </p>
@@ -215,7 +311,7 @@ export function UserManagementPage() {
             </thead>
             <tbody>
               {isSuperAdmin ? (
-                responsables.map((resp) => (
+                filteredResponsables.map((resp) => (
                   <tr key={resp.id} className="border-b border-slate-200 dark:border-slate-700">
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-3">
@@ -251,7 +347,7 @@ export function UserManagementPage() {
                   </tr>
                 ))
               ) : (
-                teamMembers.map((member) => (
+                filteredTeamMembers.map((member) => (
                   <tr key={member.id} className="border-b border-slate-200 dark:border-slate-700">
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-3">

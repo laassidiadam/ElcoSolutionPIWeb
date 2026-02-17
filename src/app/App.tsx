@@ -32,18 +32,34 @@ function AuthFlow() {
   const [authView, setAuthView] = useState<AuthView>('welcome');
 
   if (authView === 'welcome') {
-    return <WelcomePage onContinue={() => setAuthView('login')} />;
+    return (
+      <div key={authView} className="elc-page">
+        <WelcomePage onContinue={() => setAuthView('login')} />
+      </div>
+    );
   }
 
   if (authView === 'forgot-password') {
-    return <ForgotPasswordPage onBackToLogin={() => setAuthView('login')} />;
+    return (
+      <div key={authView} className="elc-page">
+        <ForgotPasswordPage onBackToLogin={() => setAuthView('login')} />
+      </div>
+    );
   }
 
   if (authView === 'reset-password') {
-    return <ResetPasswordPage onSuccess={() => setAuthView('login')} />;
+    return (
+      <div key={authView} className="elc-page">
+        <ResetPasswordPage onSuccess={() => setAuthView('login')} />
+      </div>
+    );
   }
 
-  return <LoginPage onForgotPassword={() => setAuthView('forgot-password')} />;
+  return (
+    <div key={authView} className="elc-page">
+      <LoginPage onForgotPassword={() => setAuthView('forgot-password')} />
+    </div>
+  );
 }
 
 function Dashboard() {
@@ -93,7 +109,9 @@ function Dashboard() {
       <div className="flex-1 flex flex-col overflow-hidden">
         <Topbar />
         <main className="flex-1 overflow-y-auto">
-          {renderPage()}
+          <div key={currentPage} className="elc-page">
+            {renderPage()}
+          </div>
         </main>
       </div>
     </div>

@@ -65,14 +65,22 @@ export function Sidebar({ currentPage, onNavigate }: SidebarProps) {
               key={link.id}
               onClick={() => onNavigate(link.id)}
               className={cn(
-                "w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all elc-hover-lift",
+                "relative w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all elc-hover-lift overflow-hidden",
                 isActive
                   ? "bg-[var(--brand-teal)] text-white shadow-md shadow-[rgba(0,169,157,0.25)]"
                   : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
               )}
             >
-              <Icon className="w-5 h-5" />
-              <span className="font-medium">{link.label}</span>
+              <span
+                className={cn(
+                  "absolute left-0 top-1/2 -translate-y-1/2 h-8 rounded-full transition-all duration-300",
+                  isActive
+                    ? "w-1.5 opacity-90 bg-white/90"
+                    : "w-0 opacity-0 bg-transparent",
+                )}
+              />
+              <Icon className="w-5 h-5 relative z-10" />
+              <span className="font-medium relative z-10">{link.label}</span>
             </button>
           );
         })}

@@ -1,8 +1,9 @@
-import { Activity, Pause, Wrench, AlertCircle, Settings } from 'lucide-react';
+import { Activity, Pause, Wrench, AlertCircle, Settings, TrendingUp, Clock, Users } from 'lucide-react';
 import { Card } from '../../components/ui/card';
 import { Progress } from '../../components/ui/progress';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
+import { ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from 'recharts';
 
 interface ProductionLine {
   id: string;
@@ -134,6 +135,16 @@ export function ProductionLinesPage() {
     return configs[status as keyof typeof configs];
   };
 
+  const buildTrend = (base: number) => {
+    const safeBase = Math.max(0, base);
+    return [
+      { label: 'T-3h', value: Math.max(0, safeBase - 6) },
+      { label: 'T-2h', value: Math.max(0, safeBase - 3) },
+      { label: 'T-1h', value: safeBase },
+      { label: 'Now', value: Math.min(100, safeBase + 2) },
+    ];
+  };
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -155,20 +166,55 @@ export function ProductionLinesPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Running Lines</p>
-          <p className="text-2xl font-bold text-green-500">4 / 6</p>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-3">
+              <span className="p-2 rounded-lg bg-[rgba(0,169,157,0.08)] text-[var(--brand-teal)]">
+                <Activity className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Running Lines</p>
+            </div>
+            <Badge variant="outline" className="text-xs border-emerald-400/40 text-emerald-500 bg-emerald-500/5">
+              Stable
+            </Badge>
+          </div>
+          <p className="text-2xl font-bold text-emerald-500 mb-1">4 / 6</p>
+          <Progress value={66} className="h-1.5" />
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Average Efficiency</p>
-          <p className="text-2xl font-bold text-[var(--brand-teal)]">92.5%</p>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-3">
+              <span className="p-2 rounded-lg bg-[rgba(0,134,201,0.08)] text-[var(--brand-blue)]">
+                <TrendingUp className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Average Efficiency</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-[var(--brand-teal)] mb-1">92.5%</p>
+          <Progress value={92.5} className="h-1.5" />
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Total Uptime</p>
-          <p className="text-2xl font-bold text-blue-500">90.2h</p>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-3">
+              <span className="p-2 rounded-lg bg-sky-500/10 text-sky-500">
+                <Clock className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Total Uptime</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-sky-500 mb-1">90.2h</p>
+          <Progress value={90.2} className="h-1.5" />
         </Card>
         <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
-          <p className="text-sm text-slate-600 dark:text-slate-400 mb-1">Active Operators</p>
-          <p className="text-2xl font-bold text-purple-500">14</p>
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-3">
+              <span className="p-2 rounded-lg bg-indigo-500/10 text-indigo-500">
+                <Users className="w-4 h-4" />
+              </span>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Active Operators</p>
+            </div>
+          </div>
+          <p className="text-2xl font-bold text-indigo-500 mb-1">14</p>
+          <Progress value={80} className="h-1.5" />
         </Card>
       </div>
 
@@ -178,6 +224,7 @@ export function ProductionLinesPage() {
           const statusConfig = getStatusConfig(line.status);
           const Icon = statusConfig.icon;
           const completionPercent = (line.currentProduction / line.targetProduction) * 100;
+          const trend = buildTrend(line.efficiency);
 
           return (
             <Card key={line.id} className={`p-6 dark:bg-slate-800 border-2 ${statusConfig.border} dark:border-slate-700`}>
@@ -204,9 +251,35 @@ export function ProductionLinesPage() {
               {line.status === 'running' && (
                 <>
                   <div className="mb-4">
-                    <div className={`p-3 rounded-lg ${statusConfig.bg}`}>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 mb-1">Efficiency</p>
-                      <p className={`text-2xl font-bold ${statusConfig.color}`}>{line.efficiency}%</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-1 flex items-center gap-2">
+                      <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${statusConfig.bg}`}>
+                        <Activity className={`w-3 h-3 ${statusConfig.color}`} />
+                      </span>
+                      Live efficiency trend
+                    </p>
+                    <div className="h-20">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={trend}>
+                          <XAxis dataKey="label" hide />
+                          <Tooltip
+                            contentStyle={{
+                              backgroundColor: '#020617',
+                              borderRadius: 8,
+                              border: '1px solid rgba(148, 163, 184, 0.35)',
+                              fontSize: 11,
+                            }}
+                            formatter={(value: number) => [`${value.toFixed(1)}%`, 'Efficiency']}
+                          />
+                          <Area
+                            type="monotone"
+                            dataKey="value"
+                            stroke="var(--brand-teal)"
+                            fill="var(--brand-teal)"
+                            fillOpacity={0.18}
+                            strokeWidth={2}
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
                     </div>
                   </div>
 

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Bell, AlertTriangle, CheckCircle, Info, XCircle, Filter } from 'lucide-react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
@@ -13,6 +14,8 @@ interface Notification {
 }
 
 export function NotificationsPage() {
+  const [activeFilter, setActiveFilter] = useState<'all' | 'unread' | 'success' | 'warning' | 'error' | 'info'>('all');
+
   const notifications: Notification[] = [
     {
       id: '1',
@@ -86,6 +89,12 @@ export function NotificationsPage() {
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
+  const filteredNotifications = notifications.filter((notification) => {
+    if (activeFilter === 'all') return true;
+    if (activeFilter === 'unread') return !notification.read;
+    return notification.type === activeFilter;
+  });
+
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
@@ -133,10 +142,88 @@ export function NotificationsPage() {
         </Card>
       </div>
 
+      {/* Filters */}
+      <Card className="p-4 dark:bg-slate-800 dark:border-slate-700">
+        <div className="flex flex-wrap gap-3">
+          <Button
+            variant={activeFilter === 'all' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('all')}
+          >
+            <Bell className="w-4 h-4" />
+            <span>All</span>
+            <Badge variant="secondary" className="ml-1">
+              {notifications.length}
+            </Badge>
+          </Button>
+          <Button
+            variant={activeFilter === 'unread' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('unread')}
+          >
+            <Bell className="w-4 h-4" />
+            <span>Unread</span>
+            <Badge variant="secondary" className="ml-1">
+              {unreadCount}
+            </Badge>
+          </Button>
+          <Button
+            variant={activeFilter === 'error' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('error')}
+          >
+            <XCircle className="w-4 h-4 text-red-500" />
+            <span>Alerts</span>
+            <Badge variant="secondary" className="ml-1">
+              {notifications.filter((n) => n.type === 'error').length}
+            </Badge>
+          </Button>
+          <Button
+            variant={activeFilter === 'warning' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('warning')}
+          >
+            <AlertTriangle className="w-4 h-4 text-amber-500" />
+            <span>Warnings</span>
+            <Badge variant="secondary" className="ml-1">
+              {notifications.filter((n) => n.type === 'warning').length}
+            </Badge>
+          </Button>
+          <Button
+            variant={activeFilter === 'success' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('success')}
+          >
+            <CheckCircle className="w-4 h-4 text-green-500" />
+            <span>Success</span>
+            <Badge variant="secondary" className="ml-1">
+              {notifications.filter((n) => n.type === 'success').length}
+            </Badge>
+          </Button>
+          <Button
+            variant={activeFilter === 'info' ? 'default' : 'outline'}
+            size="sm"
+            className="flex items-center gap-2"
+            onClick={() => setActiveFilter('info')}
+          >
+            <Info className="w-4 h-4 text-[var(--brand-teal)]" />
+            <span>Info</span>
+            <Badge variant="secondary" className="ml-1">
+              {notifications.filter((n) => n.type === 'info').length}
+            </Badge>
+          </Button>
+        </div>
+      </Card>
+
       {/* Notifications List */}
       <Card className="p-6 dark:bg-slate-800 dark:border-slate-700">
         <div className="space-y-4">
-          {notifications.map((notification) => {
+          {filteredNotifications.map((notification) => {
             const Icon = getIcon(notification.type);
             const colors = getColors(notification.type);
 
